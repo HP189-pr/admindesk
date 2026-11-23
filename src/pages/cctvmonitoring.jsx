@@ -735,7 +735,10 @@ const CCTVMonitoring = ({
                             const centreRows = centres.filter(
                               (row) => String(row.exam) === String(exam.id) && row.session === session
                             );
-                            const ccSummaryCentre = centreRows[0] || null;
+                            const ccSummaryCentre =
+                              centreRows.find((row) => Number(row.cc_total) > 0) ||
+                              centreRows[0] ||
+                              null;
                             const startValues = centreRows
                               .map((row) => row.start_number)
                               .filter((value) => Number.isFinite(value));
@@ -762,14 +765,15 @@ const CCTVMonitoring = ({
                             const ccEnd =
                               sortedObjections[sortedObjections.length - 1]?.cc_label || "";
                             const ccTotal = sortedObjections.length;
-                            const irregularityValue = irregularityByKey[key] || "No";
+                            const irregularityValue =
+                              irregularityByKey[key] || (ccTotal > 0 ? "Yes" : "No");
                             const ccPreview = ccRequestByKey[key] || {};
                             const ccTotalValue =
-                              ccPreview.total || ccSummaryCentre?.cc_total || "";
+                              ccPreview.total || (ccTotal > 0 ? ccTotal : ccSummaryCentre?.cc_total || "");
                             const ccStartValue =
-                              ccSummaryCentre?.cc_start_label || (ccTotal > 0 ? ccStart : "");
+                              ccTotal > 0 ? ccStart : ccSummaryCentre?.cc_start_label || "";
                             const ccEndValue =
-                              ccSummaryCentre?.cc_end_label || (ccTotal > 0 ? ccEnd : "");
+                              ccTotal > 0 ? ccEnd : ccSummaryCentre?.cc_end_label || "";
 
                             return (
                               <>
@@ -935,11 +939,21 @@ const CCTVMonitoring = ({
                                       const total = Number(e.target.value);
                                       if (!total || total <= 0) return;
                                       if (!rights.can_edit) return;
-                                      const centreRow = centres.find(
+                                      const centreRowsForExam = centres.filter(
                                         (row) =>
                                           String(row.exam) === String(exam.id) &&
                                           row.session === session
                                       );
+                                      const centreRow =
+                                        centreRowsForExam.find((row) => {
+                                          const availableDvds = (
+                                            dvdsByCentreId[String(row.id)] || []
+                                          ).filter((dvd) => dvd.cc_number == null);
+                                          return availableDvds.length >= total;
+                                        }) ||
+                                        centreRowsForExam.find(
+                                          (row) => Number(row.no_of_cd) > 0
+                                        );
                                       if (!centreRow) {
                                         setFlashMessage("error", "Create a centre entry first.");
                                         return;
@@ -949,8 +963,8 @@ const CCTVMonitoring = ({
                                           centre_id: centreRow.id,
                                           total,
                                         });
-                                        await fetchCentres();
-                                        await fetchDvds();
+                                        await fetchCentres(selectedSession);
+                                        await fetchDvds(selectedSession);
                                       } catch (err) {
                                         const msg =
                                           err?.response?.data?.detail ||

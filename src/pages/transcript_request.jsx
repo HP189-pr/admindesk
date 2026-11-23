@@ -470,18 +470,6 @@ const TranscriptRequestPage = ({ onToggleSidebar, onToggleChatbox }) => {
       }
     };
 
-    const parseDate = (date) => {
-      if (!date) return 0;
-      const raw = String(date).trim();
-      const dmyMatch = raw.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})(?:[T\s].*)?$/);
-      if (dmyMatch) {
-        const year = String(dmyMatch[3]).length === 2 ? `20${String(dmyMatch[3]).padStart(2, '0')}` : dmyMatch[3];
-        return new Date(Number(year), Number(dmyMatch[2]) - 1, Number(dmyMatch[1])).getTime();
-      }
-      const d = new Date(raw);
-      return Number.isNaN(d.getTime()) ? 0 : d.getTime();
-    };
-
     const parseTR = (row) => {
       const value = Number(row.tr_request_no);
       return Number.isFinite(value) ? value : 0;
@@ -493,11 +481,7 @@ const TranscriptRequestPage = ({ onToggleSidebar, onToggleChatbox }) => {
       const statusDiff = statusPriority(a.mail_status) - statusPriority(b.mail_status);
       if (statusDiff !== 0) return statusDiff;
 
-      // 2. Latest Date first
-      const dateDiff = parseDate(b.requested_at) - parseDate(a.requested_at);
-      if (dateDiff !== 0) return dateDiff;
-
-      // 3. Highest TR No first
+      // 2. Highest TR No first within each status, regardless of request date.
       return parseTR(b) - parseTR(a);
     });
 

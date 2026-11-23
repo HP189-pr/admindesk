@@ -323,6 +323,20 @@ class CCTVDVDViewSet(CctvPermissionMixin, viewsets.ModelViewSet):
             start_number = last_number + 1
             end_number = last_number + total
 
+            # Centre records created by older imports may not have corresponding
+            # DVD rows. Reconcile the expected range before assigning CC numbers.
+            if centre.start_number is not None and centre.end_number is not None:
+                existing_numbers = set(
+                    CCTVDVD.objects.filter(centre=centre).values_list("number", flat=True)
+                )
+                for number in range(centre.start_number, centre.end_number + 1):
+                    if number not in existing_numbers:
+                        CCTVDVD.objects.create(
+                            centre=centre,
+                            number=number,
+                            label=f"{centre.session}-{number}",
+                        )
+
             dvds = list(
                 CCTVDVD.objects.filter(
                     centre=centre,
