@@ -5,9 +5,6 @@ from __future__ import annotations
 
 import logging
 
-from django.db import models
-from django.db.models import Q, Value
-from django.db.models.functions import Lower, Replace
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
@@ -29,34 +26,13 @@ logger = logging.getLogger(__name__)
 class TranscriptRequestViewSet(viewsets.ModelViewSet):
     """CRUD endpoint for transcript PDF generation requests."""
 
-    queryset = TranscriptRequest.objects.all().order_by("-requested_at", "-id")
+    # Sort before pagination so the first page contains the highest TR numbers.
+    queryset = TranscriptRequest.objects.all().order_by("-tr_request_no", "-id")
     serializer_class = TranscriptRequestSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         qs = super().get_queryset()
-        # Order by mail_status priority first, then latest requested date,
-        # then highest TR number.
-        try:
-            from django.db.models import Case, When, IntegerField, Value
-
-            qs = qs.annotate(
-                _status_rank=Case(
-                    When(mail_status=TranscriptRequest.STATUS_PENDING, then=Value(0)),
-                    When(mail_status=TranscriptRequest.STATUS_PROGRESS, then=Value(1)),
-                    When(mail_status=TranscriptRequest.STATUS_DONE, then=Value(2)),
-                    When(mail_status=TranscriptRequest.STATUS_CANCEL, then=Value(3)),
-                    default=Value(4),
-                    output_field=IntegerField(),
-                )
-            ).order_by('_status_rank', '-requested_at', '-tr_request_no')
-        except Exception:
-            # If annotation fails (older DB/backends), fall back to tr_request_no desc
-            if hasattr(TranscriptRequest, 'tr_request_no'):
-                try:
-                    qs = qs.order_by('-tr_request_no')
-                except Exception:
-                    qs = qs
         params = getattr(self.request, "query_params", {})
 
         # Allow direct filtering by TR number via `?tr_request_no=12345`

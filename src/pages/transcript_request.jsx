@@ -1,4 +1,4 @@
-﻿// src/pages/transcript_request.jsx
+// src/pages/transcript_request.jsx
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
 import PanelToggleButton from '../components/PanelToggleButton';
@@ -63,6 +63,26 @@ const buildEditForm = (row = {}) => ({
   institute_name: row.institute_name || '',
   request_ref_no: row.request_ref_no || '',
 });
+
+const dedupeTranscriptRows = (items = []) => {
+  const byKey = new Map();
+  for (const row of items) {
+    if (!row) continue;
+    const trNo = Number(row.tr_request_no);
+    const enrollment = String(row.enrollment_no || '').trim().toUpperCase();
+    const key =
+      Number.isFinite(trNo) && trNo > 0
+        ? enrollment
+          ? `tr:${trNo}:enr:${enrollment}`
+          : `tr:${trNo}`
+        : `id:${row.id}`;
+    const existing = byKey.get(key);
+    if (!existing || Number(row.id) > Number(existing.id)) {
+      byKey.set(key, row);
+    }
+  }
+  return Array.from(byKey.values());
+};
 
 const TranscriptRequestPage = ({ onToggleSidebar, onToggleChatbox }) => {
   const [statusFilter, setStatusFilter] = useState('');
@@ -153,11 +173,12 @@ const TranscriptRequestPage = ({ onToggleSidebar, onToggleChatbox }) => {
     setLoading(true);
     setError('');
     try {
-      const { rows: dataRows, raw } = await fetchTranscriptRequests({
+      const { rows: rawRows, raw } = await fetchTranscriptRequests({
         status: statusFilter || undefined,
         search: debouncedSearch || undefined,
         institute: instituteFilter || undefined,
       });
+      const dataRows = dedupeTranscriptRows(rawRows);
       setRows(dataRows);
       setRawResponse(raw);
       setSelectedIds((prev) => prev.filter((id) => dataRows.some((row) => row.id === id)));
@@ -452,38 +473,13 @@ const TranscriptRequestPage = ({ onToggleSidebar, onToggleChatbox }) => {
   const sortedRows = useMemo(() => {
     const copy = [...rows];
 
-    const statusPriority = (status) =>
-    {
-      const s = normalizeTranscriptMailStatus(status);
-
-      switch (s) {
-        case "pending":
-          return 0;
-        case "progress":
-          return 1;
-        case "done":
-          return 2;
-        case "cancel":
-          return 3;
-        default:
-          return 4;
-      }
-    };
-
     const parseTR = (row) => {
       const value = Number(row.tr_request_no);
       return Number.isFinite(value) ? value : 0;
     };
 
-    copy.sort((a, b) => {
-
-      // 1. Pending -> Progress -> Done -> Cancel
-      const statusDiff = statusPriority(a.mail_status) - statusPriority(b.mail_status);
-      if (statusDiff !== 0) return statusDiff;
-
-      // 2. Highest TR No first within each status, regardless of request date.
-      return parseTR(b) - parseTR(a);
-    });
+    // Match the server order, regardless of mail status or request date.
+    copy.sort((a, b) => parseTR(b) - parseTR(a) || Number(b.id) - Number(a.id));
 
     return copy;
   }, [rows]);
