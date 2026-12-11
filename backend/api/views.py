@@ -1193,7 +1193,31 @@ class MigrationRecordViewSet(viewsets.ModelViewSet):
         if subcourse_name:
             queryset = queryset.filter(subcourse__subcourse_name__iexact=subcourse_name)
 
+        student_name = (request.query_params.get('student_name') or '').strip()
+        if student_name:
+            queryset = queryset.filter(student_name__icontains=student_name)
+
         return queryset
+
+    @action(detail=False, methods=["get"], url_path="report-records", pagination_class=None)
+    def report_records(self, request):
+        queryset = self._report_queryset(request)
+        records = queryset.values(
+            'mg_number',
+            'mg_date',
+            'student_name',
+            'enrollment__enrollment_no',
+            'exam_year',
+            'admission_year',
+            'institute__institute_code',
+            'institute__institute_name',
+            'subcourse__subcourse_name',
+            'mg_status',
+            'book_no',
+            'pay_rec_no',
+            'mg_remark',
+        )
+        return Response(list(records))
 
     @action(detail=False, methods=["get"], url_path="report")
     def report(self, request):
@@ -1256,6 +1280,7 @@ class MigrationRecordViewSet(viewsets.ModelViewSet):
                 'institute_code': (request.query_params.get('institute_code') or '').strip(),
                 'mg_status': (request.query_params.get('mg_status') or '').strip(),
                 'subcourse_name': (request.query_params.get('subcourse_name') or '').strip(),
+                'student_name': (request.query_params.get('student_name') or '').strip(),
             },
             'overall_total': queryset.count(),
             'years': years,

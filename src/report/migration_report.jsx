@@ -1,5 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { getMigrationFilterOptions, getMigrationReport } from '../services/migrationservice';
+import * as XLSX from 'xlsx';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
+import { getMigrationFilterOptions, getMigrationReport, getMigrationReportRecords } from '../services/migrationservice';
 
 const defaultFilters = {
   year: '',
@@ -7,6 +10,7 @@ const defaultFilters = {
   institute_code: '',
   mg_status: '',
   subcourse_name: '',
+  student_name: '',
 };
 
 const emptyFilterOptions = {
@@ -16,6 +20,25 @@ const emptyFilterOptions = {
   statuses: [],
   subcourses: [],
 };
+
+const RECORD_COLUMNS = [
+  { key: 'mg_number', label: 'MG No' },
+  { key: 'mg_date', label: 'Migration Date' },
+  { key: 'student_name', label: 'Student Name' },
+  { key: 'enrollment__enrollment_no', label: 'Enrollment No' },
+  { key: 'exam_year', label: 'Exam Year' },
+  { key: 'admission_year', label: 'Admission Year' },
+  { key: 'institute__institute_code', label: 'Institute Code' },
+  { key: 'institute__institute_name', label: 'Institute' },
+  { key: 'subcourse__subcourse_name', label: 'Subcourse' },
+  { key: 'mg_status', label: 'Status' },
+  { key: 'book_no', label: 'Book No' },
+  { key: 'pay_rec_no', label: 'Pay Receipt No' },
+  { key: 'mg_remark', label: 'Remark' },
+];
+
+const getExportFilename = (extension) =>
+  `migration_report_${new Date().toISOString().slice(0, 10)}.${extension}`;
 
 const SummaryCard = ({ title, value = 0, sublabel }) => (
   <div className="border rounded-2xl p-4 bg-white shadow-sm">
@@ -73,6 +96,8 @@ const MigrationReport = () => {
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState('');
 
   useEffect(() => {
     let isMounted = true;
@@ -137,6 +162,54 @@ const MigrationReport = () => {
   };
 
   const resetFilters = () => setFilters(defaultFilters);
+
+  const exportRecords = async (format) => {
+    setExporting(true);
+    setExportError('');
+    try {
+      const params = Object.fromEntries(
+        Object.entries(filters).filter(([, value]) => String(value || '').trim() !== '')
+      );
+      const records = await getMigrationReportRecords(params);
+      if (!Array.isArray(records)) {
+        throw new Error('The server returned an invalid migration record list.');
+      }
+
+      const rows = records.map((record) =>
+        Object.fromEntries(RECORD_COLUMNS.map(({ key, label }) => [label, record[key] ?? '']))
+      );
+
+      if (format === 'xlsx') {
+        const workbook = XLSX.utils.book_new();
+        const worksheet = XLSX.utils.aoa_to_sheet([
+          RECORD_COLUMNS.map(({ label }) => label),
+          ...rows.map((row) => RECORD_COLUMNS.map(({ label }) => row[label])),
+        ]);
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Migration Records');
+        XLSX.writeFile(workbook, getExportFilename('xlsx'));
+      } else {
+        const document = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a3' });
+        document.setFontSize(14);
+        document.text('Migration Records', 10, 12);
+        document.setFontSize(8);
+        document.text(`Matching records: ${records.length}`, 10, 18);
+        autoTable(document, {
+          startY: 23,
+          head: [RECORD_COLUMNS.map(({ label }) => label)],
+          body: records.map((record) => RECORD_COLUMNS.map(({ key }) => record[key] ?? '')),
+          styles: { fontSize: 7, cellPadding: 1.5, overflow: 'linebreak' },
+          headStyles: { fillColor: [79, 70, 229] },
+          margin: { left: 8, right: 8 },
+        });
+        document.save(getExportFilename('pdf'));
+      }
+    } catch (err) {
+      console.error('Failed to export migration records:', err);
+      setExportError(err.response?.data?.detail || err.message || 'Unable to export migration records.');
+    } finally {
+      setExporting(false);
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -217,17 +290,54 @@ const MigrationReport = () => {
               ))}
             </select>
           </div>
+          <div className="flex-1 min-w-[180px]">
+            <label className="text-xs text-slate-500">Student Name</label>
+            <input
+              name="student_name"
+              type="search"
+              value={filters.student_name}
+              onChange={handleInput}
+              placeholder="Search student name"
+              className="w-full mt-1 px-3 py-2 border rounded-lg"
+            />
+          </div>
           <div className="flex items-end">
             <button type="button" onClick={resetFilters} className="px-4 py-2 rounded-lg border bg-white text-sm">
               Reset
             </button>
           </div>
         </div>
-        <p className="text-xs text-slate-400 mt-3">
-          Filters refresh the migration report automatically.
-          {filterOptionsLoading ? ' Loading filter lists…' : ''}
-        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-slate-400">
+            Filters refresh the migration report automatically.
+            {filterOptionsLoading ? ' Loading filter lists…' : ''}
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => exportRecords('pdf')}
+              disabled={exporting || loading}
+              className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 disabled:opacity-50"
+            >
+              {exporting ? 'Preparing…' : 'Export PDF'}
+            </button>
+            <button
+              type="button"
+              onClick={() => exportRecords('xlsx')}
+              disabled={exporting || loading}
+              className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700 disabled:opacity-50"
+            >
+              {exporting ? 'Preparing…' : 'Export Excel'}
+            </button>
+          </div>
+        </div>
       </div>
+
+      {exportError ? (
+        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {exportError}
+        </div>
+      ) : null}
 
       {loading ? (
         <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-slate-500">

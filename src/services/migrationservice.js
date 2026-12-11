@@ -12,6 +12,11 @@ export const getMigrationReport = async (params = {}, config = {}) => {
   return res.data;
 };
 
+export const getMigrationReportRecords = async (params = {}, config = {}) => {
+  const res = await API.get(`${MIGRATION_API}report-records/`, { params, ...config });
+  return res.data;
+};
+
 export const getMigrationFilterOptions = async () => {
   const res = await API.get(`${MIGRATION_API}filter-options/`);
   return res.data;
@@ -20,5 +25,6 @@ export const getMigrationFilterOptions = async () => {
 export default {
   getMigrations,
   getMigrationReport,
+  getMigrationReportRecords,
   getMigrationFilterOptions,
 };
