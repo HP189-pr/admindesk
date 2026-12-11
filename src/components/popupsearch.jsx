@@ -354,6 +354,7 @@ const PopupSearch = () => {
                     >
                       <Field label="mg_number" value={migrationNumbers} />
                       <Field label="mg_date" value={migrationDate} />
+                      <Field label="mg_status" value={firstMigration?.mg_status || firstMigration?.status} />
                     </Card>
                   </div>
 

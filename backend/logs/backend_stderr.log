@@ -100494,3 +100494,27 @@ Bad Request: /api/dvd/assign-cc/
 2026-12-11 10:18:05,327 WARNING  Bad Request: /api/dvd/assign-cc/
 Bad Request: /api/dvd/assign-cc/
 2026-12-11 10:18:08,739 WARNING  Bad Request: /api/dvd/assign-cc/
+2026-12-11 12:14:43,030 INFO     Killed 2 pending application instances
+2026-12-11 12:14:45,314 INFO     Starting server at tcp:port=8001:interface=0.0.0.0
+2026-12-11 12:14:45,314 INFO     HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2026-12-11 12:14:45,315 INFO     Configuring endpoint tcp:port=8001:interface=0.0.0.0
+2026-12-11 12:14:45,315 INFO     Listening on TCP address 0.0.0.0:8001
+Unauthorized: /api/verify-admin-panel-password/
+2026-12-11 12:16:14,703 WARNING  Unauthorized: /api/verify-admin-panel-password/
+Forbidden: /api/leave-report/all-employees-balance/
+2026-12-11 13:06:57,150 WARNING  Forbidden: /api/leave-report/all-employees-balance/
+Not Found: /api/my-leave-balance/
+2026-12-11 13:07:00,696 WARNING  Not Found: /api/my-leave-balance/
+Not Found: /api/my-leave-balance/
+2026-12-11 13:07:19,499 WARNING  Not Found: /api/my-leave-balance/
+Forbidden: /api/leave-report/all-employees-balance/
+2026-12-11 13:07:21,523 WARNING  Forbidden: /api/leave-report/all-employees-balance/
+Forbidden: /api/transcript-requests/sync-from-sheet/
+2026-12-11 13:07:58,265 WARNING  Forbidden: /api/transcript-requests/sync-from-sheet/
+2026-12-11 13:08:22,479 INFO     Import mail requests completed via API: Found 491 rows; starting import
+Processed 200/491 rows
+Processed 400/491 rows
+Processed 491/491 rows
+Import complete. Created: 2, Updated: 489
+Prune skipped (--no-prune). DB rows will not be deleted.
+

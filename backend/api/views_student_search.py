@@ -193,6 +193,7 @@ class StudentSearchViewSet(viewsets.ViewSet):
                 'doc_rec_id': mg.doc_rec or '',
                 'date': mg.mg_date.strftime('%Y-%m-%d') if mg.mg_date else '',
                 'status': mg.mg_status or '',
+                'mg_status': mg.mg_status or '',
                 'final_no': mg.mg_number or '',
                 'remark': getattr(mg, 'doc_remark', '') or '',
             })
