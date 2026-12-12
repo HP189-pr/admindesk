@@ -14,10 +14,34 @@ def process_row(row, context: ImportContext) -> RowImportResult:
     if not enrollment_no:
         return RowImportResult(status="skipped", message="Missing enrollment_no", ref=normalize_identifier(scalar(row, "dg_sr_no")))
 
+    raw_convocation_no = clean_cell(scalar(row, "convocation_no"))
+    try:
+        convocation_no = float(raw_convocation_no)
+    except (TypeError, ValueError):
+        convocation_no = None
+    if convocation_no is None or convocation_no != 26 or not convocation_no.is_integer():
+        return RowImportResult(
+            status="skipped",
+            message="Only convocation_no 26 rows can be imported",
+            ref=normalize_identifier(scalar(row, "dg_sr_no")) or enrollment_no,
+        )
+
+    degree_name = clean_cell(scalar(row, "degree_name"))
+    if not degree_name:
+        return RowImportResult(
+            status="skipped",
+            message="Missing degree_name; cannot identify degree record",
+            ref=normalize_identifier(scalar(row, "dg_sr_no")) or enrollment_no,
+        )
+
+    specialisation = clean_cell(scalar(row, "specialisation"))
     dg_sr_no = normalize_identifier(scalar(row, "dg_sr_no"))
     defaults = {
         "enrollment_no": enrollment_no,
+        "convocation_no": 26,
     }
+    if dg_sr_no:
+        defaults["dg_sr_no"] = dg_sr_no
     for source_name in (
         "student_name_dg",
         "dg_address",
@@ -35,21 +59,19 @@ def process_row(row, context: ImportContext) -> RowImportResult:
             defaults[source_name] = clean_cell(scalar(row, source_name))
     if "last_exam_year" in scope:
         defaults["last_exam_year"] = optional_int(scalar(row, "last_exam_year"))
-    if "convocation_no" in scope:
-        defaults["convocation_no"] = optional_int(scalar(row, "convocation_no"))
     if "dg_rec_no" in scope:
         defaults["dg_rec_no"] = normalize_identifier(scalar(row, "dg_rec_no"))
 
-    if dg_sr_no:
-        _, created = StudentDegree.objects.update_or_create(dg_sr_no=dg_sr_no, defaults=defaults)
-        ref = dg_sr_no
-    else:
-        StudentDegree.objects.create(dg_sr_no=None, **defaults)
-        created = True
-        ref = enrollment_no
+    _, created = StudentDegree.objects.update_or_create(
+        convocation_no=26,
+        enrollment_no=enrollment_no,
+        degree_name=degree_name,
+        specialisation=specialisation,
+        defaults=defaults,
+    )
 
     return RowImportResult(
         status="created" if created else "updated",
         message="Created" if created else "Updated",
-        ref=ref,
+        ref=dg_sr_no or enrollment_no,
     )
