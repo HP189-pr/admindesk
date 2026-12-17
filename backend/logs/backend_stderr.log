@@ -100806,3 +100806,8 @@ Bad Request: /api/subbranch/
 2026-12-17 13:25:31,191 WARNING  Bad Request: /api/subbranch/
 Bad Request: /api/subbranch/
 2026-12-17 13:25:31,566 WARNING  Bad Request: /api/subbranch/
+2026-12-17 13:36:02,119 INFO     Killed 1 pending application instances
+2026-12-17 13:36:05,072 INFO     Starting server at tcp:port=8001:interface=0.0.0.0
+2026-12-17 13:36:05,072 INFO     HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2026-12-17 13:36:05,072 INFO     Configuring endpoint tcp:port=8001:interface=0.0.0.0
+2026-12-17 13:36:05,074 INFO     Listening on TCP address 0.0.0.0:8001
