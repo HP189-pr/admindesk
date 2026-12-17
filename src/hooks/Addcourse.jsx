@@ -108,16 +108,6 @@ const Addcourse = () => {
       selectedMainObj?.course_code,
     ];
 
-    if (Array.isArray(allSubCourses) && allSubCourses.length > 0) {
-      const filteredLocal = allSubCourses.filter((sc) =>
-        matchSubToMain(sc, selectedMainCandidates)
-      );
-      if (filteredLocal.length > 0) {
-        setSubCourses(filteredLocal);
-        return;
-      }
-    }
-
     try {
       let list = [];
 
