@@ -100555,3 +100555,254 @@ Prune skipped (--no-prune). DB rows will not be deleted.
 2026-12-12 15:09:10,199 INFO     sync_bank_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=0 updated=0 deleted=0 total=116
 Unauthorized: /api/users/
 2026-12-12 15:21:08,338 WARNING  Unauthorized: /api/users/
+2026-12-12 15:56:52,343 INFO     Killed 0 pending application instances
+2026-12-14 08:23:30,427 INFO     Starting server at tcp:port=8001:interface=0.0.0.0
+2026-12-14 08:23:30,427 INFO     HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2026-12-14 08:23:30,427 INFO     Configuring endpoint tcp:port=8001:interface=0.0.0.0
+2026-12-14 08:23:30,427 INFO     Listening on TCP address 0.0.0.0:8001
+Not Found: /api/student-search/search/
+2026-12-14 10:30:34,046 WARNING  Not Found: /api/student-search/search/
+Bad Request: /api/verification/34914/
+2026-12-14 10:30:58,331 WARNING  Bad Request: /api/verification/34914/
+Not Found: /api/student-search/search/
+2026-12-14 10:31:28,233 WARNING  Not Found: /api/student-search/search/
+2026-12-14 10:37:42,543 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26432'}
+2026-12-14 10:37:42,549 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-14 10:37:42,557 INFO     InstLetterPDF grouped records: keys=['2026/432']
+2026-12-14 10:37:42,558 INFO     DEBUG rec_inst_pin value: '380060'
+Unauthorized: /api/student-search/search/
+2026-12-14 11:04:05,677 WARNING  Unauthorized: /api/student-search/search/
+Unauthorized: /api/student-search/search/
+2026-12-14 11:04:06,785 WARNING  Unauthorized: /api/student-search/search/
+Unauthorized: /api/student-search/search/
+2026-12-14 11:04:09,309 WARNING  Unauthorized: /api/student-search/search/
+Unauthorized: /api/student-search/search/
+2026-12-14 11:04:10,902 WARNING  Unauthorized: /api/student-search/search/
+Unauthorized: /api/verification/
+2026-12-14 11:04:26,531 WARNING  Unauthorized: /api/verification/
+Unauthorized: /api/token/verify/
+2026-12-14 11:04:30,060 WARNING  Unauthorized: /api/token/verify/
+Unauthorized: /api/token/verify/
+2026-12-14 11:04:30,136 WARNING  Unauthorized: /api/token/verify/
+2026-12-14 12:08:48,035 INFO     Import mail requests completed via API: Found 492 rows; starting import
+Processed 200/492 rows
+Processed 400/492 rows
+Processed 492/492 rows
+Import complete. Created: 1, Updated: 491
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+Unauthorized: /api/users/
+2026-12-14 12:18:03,369 WARNING  Unauthorized: /api/users/
+2026-12-14 12:23:47,755 INFO     Import mail requests completed via API: Found 492 rows; starting import
+Processed 200/492 rows
+Processed 400/492 rows
+Processed 492/492 rows
+Import complete. Created: 0, Updated: 492
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+2026-12-14 12:38:47,579 INFO     Import mail requests completed via API: Found 492 rows; starting import
+Processed 200/492 rows
+Processed 400/492 rows
+Processed 492/492 rows
+Import complete. Created: 0, Updated: 492
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+2026-12-14 12:53:47,903 INFO     Import mail requests completed via API: Found 492 rows; starting import
+Processed 200/492 rows
+Processed 400/492 rows
+Processed 492/492 rows
+Import complete. Created: 0, Updated: 492
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+Unauthorized: /api/users/
+2026-12-14 13:06:20,444 WARNING  Unauthorized: /api/users/
+2026-12-14 13:08:47,713 INFO     Import mail requests completed via API: Found 492 rows; starting import
+Processed 200/492 rows
+Processed 400/492 rows
+Processed 492/492 rows
+Import complete. Created: 0, Updated: 492
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+2026-12-14 13:23:47,843 INFO     Import mail requests completed via API: Found 492 rows; starting import
+Processed 200/492 rows
+Processed 400/492 rows
+Processed 492/492 rows
+Import complete. Created: 0, Updated: 492
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+2026-12-14 13:38:26,285 INFO     InstLetterStudent update payload_keys=['doc_rec_key', 'enrollment', 'enrollment_no_text', 'iv_degree_name', 'month_year', 'sr_no', 'student_name', 'study_mode', 'type_of_credential', 'verification_status']
+2026-12-14 13:38:43,968 INFO     InstLetterStudent update payload_keys=['doc_rec_key', 'enrollment', 'enrollment_no_text', 'iv_degree_name', 'month_year', 'sr_no', 'student_name', 'study_mode', 'type_of_credential', 'verification_status']
+2026-12-14 13:41:03,327 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26433'}
+2026-12-14 13:41:03,329 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-14 13:41:03,337 INFO     InstLetterPDF grouped records: keys=['2026/433']
+2026-12-14 13:41:03,339 INFO     DEBUG rec_inst_pin value: '380060'
+2026-12-14 14:06:21,438 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26434'}
+2026-12-14 14:06:21,440 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-14 14:06:21,447 INFO     InstLetterPDF grouped records: keys=['2026/434']
+2026-12-14 14:06:21,448 INFO     DEBUG rec_inst_pin value: '380060'
+2026-12-14 14:39:40,052 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26435'}
+2026-12-14 14:39:40,055 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-14 14:39:40,060 INFO     InstLetterPDF grouped records: keys=['2026/435']
+2026-12-14 14:39:40,062 INFO     DEBUG rec_inst_pin value: '110001'
+2026-12-14 15:06:52,655 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26436'}
+2026-12-14 15:06:52,657 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-14 15:06:52,662 INFO     InstLetterPDF grouped records: keys=['2026/436']
+2026-12-14 15:06:52,663 INFO     DEBUG rec_inst_pin value: ''
+2026-12-14 15:10:47,074 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26437'}
+2026-12-14 15:10:47,076 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-14 15:10:47,081 INFO     InstLetterPDF grouped records: keys=['2026/437']
+2026-12-14 15:10:47,082 INFO     DEBUG rec_inst_pin value: '400059'
+2026-12-14 15:20:26,747 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26438'}
+2026-12-14 15:20:26,749 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-14 15:20:26,754 INFO     InstLetterPDF grouped records: keys=['2026/438']
+2026-12-14 15:20:26,755 INFO     DEBUG rec_inst_pin value: ''
+Unauthorized: /api/users/
+2026-12-14 15:33:29,382 WARNING  Unauthorized: /api/users/
+2026-12-14 15:52:43,516 INFO     sync_cash_deposite_to_sheet: 2026-12-14\u21922026-12-14 appended=1 updated=0 deleted=0 total=1
+2026-12-14 15:52:45,036 INFO     sync_cash_sheet_to_sheet: 2026-12-14\u21922026-12-14 appended=1 updated=0 deleted=0 total=1
+2026-12-14 15:52:45,037 INFO     sync_cash_register_to_sheet: 2026-12-14\u21922026-12-14 appended=25 updated=0 deleted=0 skipped=0 total=13
+2026-12-14 15:52:46,509 INFO     sync_cash_deposite_to_sheet: 2026-12-14\u21922026-12-14 appended=0 updated=0 deleted=0 total=1
+2026-12-14 15:52:47,622 INFO     sync_cash_sheet_to_sheet: 2026-12-14\u21922026-12-14 appended=0 updated=0 deleted=0 total=1
+2026-12-14 15:52:49,149 INFO     sync_upi_sheet_to_sheet: 2026-12-14\u21922026-12-14 appended=1 updated=0 deleted=0 total=1
+2026-12-14 15:52:51,101 INFO     sync_bank_sheet_to_sheet: 2026-12-14\u21922026-12-14 appended=1 updated=0 deleted=0 total=1
+2026-12-14 15:52:52,652 INFO     sync_cash_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=1 updated=0 deleted=0 total=196
+2026-12-14 15:52:54,607 INFO     sync_upi_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=2 updated=0 deleted=0 total=170
+2026-12-14 15:52:56,156 INFO     sync_bank_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=1 updated=0 deleted=0 total=117
+2026-12-14 15:55:22,993 INFO     Killed 1 pending application instances
+2026-12-15 08:24:12,035 INFO     Starting server at tcp:port=8001:interface=0.0.0.0
+2026-12-15 08:24:12,035 INFO     HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2026-12-15 08:24:12,035 INFO     Configuring endpoint tcp:port=8001:interface=0.0.0.0
+2026-12-15 08:24:12,035 INFO     Listening on TCP address 0.0.0.0:8001
+Unauthorized: /api/users/
+2026-12-15 10:31:00,350 WARNING  Unauthorized: /api/users/
+Unauthorized: /api/users/
+2026-12-15 13:35:00,356 WARNING  Unauthorized: /api/users/
+2026-12-15 15:23:59,391 INFO     sync_cash_deposite_to_sheet: 2026-12-15\u21922026-12-15 appended=1 updated=0 deleted=0 total=1
+2026-12-15 15:24:01,073 INFO     sync_cash_sheet_to_sheet: 2026-12-15\u21922026-12-15 appended=1 updated=0 deleted=0 total=1
+2026-12-15 15:24:01,074 INFO     sync_cash_register_to_sheet: 2026-12-15\u21922026-12-15 appended=11 updated=0 deleted=0 skipped=0 total=7
+2026-12-15 15:24:02,724 INFO     sync_cash_deposite_to_sheet: 2026-12-15\u21922026-12-15 appended=0 updated=0 deleted=0 total=1
+2026-12-15 15:24:04,019 INFO     sync_cash_sheet_to_sheet: 2026-12-15\u21922026-12-15 appended=0 updated=0 deleted=0 total=1
+2026-12-15 15:24:05,702 INFO     sync_upi_sheet_to_sheet: 2026-12-15\u21922026-12-15 appended=1 updated=0 deleted=0 total=1
+2026-12-15 15:24:07,426 INFO     sync_bank_sheet_to_sheet: 2026-12-15\u21922026-12-15 appended=1 updated=0 deleted=0 total=1
+2026-12-15 15:24:09,310 INFO     sync_cash_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=1 updated=0 deleted=0 total=197
+2026-12-15 15:24:11,042 INFO     sync_upi_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=1 updated=0 deleted=0 total=171
+2026-12-15 15:24:12,739 INFO     sync_bank_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=1 updated=0 deleted=0 total=118
+2026-12-15 15:28:46,859 INFO     Import mail requests completed via API: Found 494 rows; starting import
+Processed 200/494 rows
+Processed 400/494 rows
+Processed 494/494 rows
+Import complete. Created: 2, Updated: 492
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+2026-12-15 15:31:37,113 INFO     Import mail requests completed via API: Found 494 rows; starting import
+Processed 200/494 rows
+Processed 400/494 rows
+Processed 494/494 rows
+Import complete. Created: 0, Updated: 494
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+Unauthorized: /api/users/
+2026-12-15 15:35:02,785 WARNING  Unauthorized: /api/users/
+2026-12-15 15:54:34,714 INFO     Killed 0 pending application instances
+2026-12-16 08:24:07,016 INFO     Starting server at tcp:port=8001:interface=0.0.0.0
+2026-12-16 08:24:07,018 INFO     HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2026-12-16 08:24:07,018 INFO     Configuring endpoint tcp:port=8001:interface=0.0.0.0
+2026-12-16 08:24:07,020 INFO     Listening on TCP address 0.0.0.0:8001
+2026-12-16 15:09:47,594 INFO     sync_cash_deposite_to_sheet: 2026-12-16\u21922026-12-16 appended=1 updated=0 deleted=0 total=1
+2026-12-16 15:09:49,122 INFO     sync_cash_sheet_to_sheet: 2026-12-16\u21922026-12-16 appended=1 updated=0 deleted=0 total=1
+2026-12-16 15:09:49,123 INFO     sync_cash_register_to_sheet: 2026-12-16\u21922026-12-16 appended=12 updated=0 deleted=0 skipped=0 total=7
+2026-12-16 15:09:50,631 INFO     sync_cash_deposite_to_sheet: 2026-12-16\u21922026-12-16 appended=0 updated=0 deleted=0 total=1
+2026-12-16 15:09:51,773 INFO     sync_cash_sheet_to_sheet: 2026-12-16\u21922026-12-16 appended=0 updated=0 deleted=0 total=1
+2026-12-16 15:09:52,899 INFO     sync_upi_sheet_to_sheet: 2026-12-16\u21922026-12-16 appended=0 updated=0 deleted=0 total=0
+2026-12-16 15:09:54,571 INFO     sync_bank_sheet_to_sheet: 2026-12-16\u21922026-12-16 appended=1 updated=0 deleted=0 total=1
+2026-12-16 15:09:56,300 INFO     sync_cash_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=1 updated=0 deleted=0 total=198
+2026-12-16 15:09:57,840 INFO     sync_upi_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=0 updated=1 deleted=0 total=171
+2026-12-16 15:09:59,396 INFO     sync_bank_sheet_new_to_sheet: 2026-04-01\u21922027-03-31 appended=1 updated=0 deleted=0 total=119
+2026-12-16 15:58:19,925 INFO     Killed 0 pending application instances
+2026-12-17 08:31:24,829 INFO     Starting server at tcp:port=8001:interface=0.0.0.0
+2026-12-17 08:31:24,829 INFO     HTTP/2 support not enabled (install the http2 and tls Twisted extras)
+2026-12-17 08:31:24,829 INFO     Configuring endpoint tcp:port=8001:interface=0.0.0.0
+2026-12-17 08:31:24,829 INFO     Listening on TCP address 0.0.0.0:8001
+Not Found: /api/student-search/search/
+2026-12-17 10:38:51,393 WARNING  Not Found: /api/student-search/search/
+Not Found: /api/student-search/search/
+2026-12-17 10:38:51,674 WARNING  Not Found: /api/student-search/search/
+2026-12-17 11:41:10,079 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26439'}
+2026-12-17 11:41:10,082 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-17 11:41:10,093 INFO     InstLetterPDF grouped records: keys=['2026/439']
+2026-12-17 11:41:10,099 INFO     DEBUG rec_inst_pin value: '110052'
+2026-12-17 11:41:53,610 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26439'}
+2026-12-17 11:41:53,612 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-17 11:41:53,617 INFO     InstLetterPDF grouped records: keys=['2026/439']
+2026-12-17 11:41:53,617 INFO     DEBUG rec_inst_pin value: '110052'
+2026-12-17 11:46:04,208 INFO     Import mail requests completed via API: Found 494 rows; starting import
+Processed 200/494 rows
+Processed 400/494 rows
+Processed 494/494 rows
+Import complete. Created: 0, Updated: 494
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+2026-12-17 11:46:04,384 INFO     Import mail requests completed via API: Found 494 rows; starting import
+Processed 200/494 rows
+Processed 400/494 rows
+Processed 494/494 rows
+Import complete. Created: 0, Updated: 494
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+2026-12-17 11:46:16,618 INFO     Import mail requests completed via API: Found 494 rows; starting import
+Processed 200/494 rows
+Processed 400/494 rows
+Processed 494/494 rows
+Import complete. Created: 0, Updated: 494
+Prune skipped (--no-prune). DB rows will not be deleted.
+
+2026-12-17 11:50:07,818 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26440'}
+2026-12-17 11:50:07,821 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-17 11:50:07,825 INFO     InstLetterPDF grouped records: keys=['2026/440']
+2026-12-17 11:50:07,826 INFO     DEBUG rec_inst_pin value: '110021'
+2026-12-17 11:55:09,926 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26441'}
+2026-12-17 11:55:09,929 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-17 11:55:09,933 INFO     InstLetterPDF grouped records: keys=['2026/441']
+2026-12-17 11:55:09,934 INFO     DEBUG rec_inst_pin value: ''
+Unauthorized: /api/users/
+2026-12-17 12:00:21,934 WARNING  Unauthorized: /api/users/
+Bad Request: /api/subbranch/
+2026-12-17 12:03:16,265 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 12:03:20,913 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 12:03:26,125 WARNING  Bad Request: /api/subbranch/
+Not Found: /
+2026-12-17 12:12:30,313 WARNING  Not Found: /
+Not Found: /favicon.ico
+2026-12-17 12:12:30,354 WARNING  Not Found: /favicon.ico
+2026-12-17 12:16:41,672 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26442'}
+2026-12-17 12:16:41,685 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-17 12:16:41,697 INFO     InstLetterPDF grouped records: keys=['2026/442']
+2026-12-17 12:16:41,710 INFO     DEBUG rec_inst_pin value: '560042'
+2026-12-17 12:17:41,208 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26442'}
+2026-12-17 12:17:41,213 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-17 12:17:41,221 INFO     InstLetterPDF grouped records: keys=['2026/442']
+2026-12-17 12:17:41,224 INFO     DEBUG rec_inst_pin value: '560042'
+2026-12-17 12:22:29,656 INFO     InstLetterPDF called by=13 payload={'iv_record_no': '26443'}
+2026-12-17 12:22:29,658 INFO     InstLetterPDF resolved 1 doc_rec_ids (iv_requested=True)
+2026-12-17 12:22:29,663 INFO     InstLetterPDF grouped records: keys=['2026/443']
+2026-12-17 12:22:29,664 INFO     DEBUG rec_inst_pin value: '110001'
+Bad Request: /api/subbranch/
+2026-12-17 13:21:09,490 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 13:22:10,245 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 13:25:28,193 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 13:25:29,426 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 13:25:29,919 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 13:25:30,745 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 13:25:30,990 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 13:25:31,191 WARNING  Bad Request: /api/subbranch/
+Bad Request: /api/subbranch/
+2026-12-17 13:25:31,566 WARNING  Bad Request: /api/subbranch/

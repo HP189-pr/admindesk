@@ -39,7 +39,7 @@ const Addcourse = () => {
     try {
       const [mainRes, subRes, instRes, offRes] = await Promise.all([
         API.get("/api/mainbranch/"),
-        API.get("/api/subbranch/?page_size=5000"),
+        API.get("/api/subbranch/?limit=5000"),
         API.get("/api/institutes/"),
         API.get("/api/institute-course-offerings/"),
       ]);
